@@ -1,0 +1,122 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  color: #e0e0e0;
+}
+
+.navbar {
+  background: rgba(255,255,255,0.05) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.navbar-brand, .nav-link {
+  color: #e0e0e0 !important;
+}
+
+footer {
+  background: rgba(0,0,0,0.2);
+  border-top: 1px solid rgba(255,255,255,0.1) !important;
+  color: #888 !important;
+}
+
+footer a {
+  color: #888 !important;
+}
+
+/* Affirmation card */
+.affirmation-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 2rem 1rem;
+}
+
+.affirmation-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 3rem 3.5rem;
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease;
+}
+
+.affirmation-card.loading {
+  opacity: 0.5;
+}
+
+.quote-mark {
+  font-size: 5rem;
+  line-height: 1;
+  color: #e94560;
+  font-family: Georgia, serif;
+  margin-bottom: -1rem;
+}
+
+.quote-text {
+  font-size: 1.4rem;
+  line-height: 1.7;
+  color: #f0f0f0;
+  font-style: italic;
+  margin: 1.5rem 0 1rem;
+}
+
+.quote-author {
+  font-size: 1rem;
+  color: #a0b0c0;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+}
+
+.btn-new-quote {
+  background: linear-gradient(90deg, #e94560, #c62a47);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.75rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+}
+
+.btn-new-quote:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+}
+
+.btn-new-quote:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.day-label {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: #556;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

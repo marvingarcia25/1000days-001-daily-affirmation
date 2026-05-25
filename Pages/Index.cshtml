@@ -1,0 +1,41 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Daily Affirmation";
+}
+
+<div class="affirmation-wrapper">
+    <div class="affirmation-card" id="quoteCard">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text" id="quoteText">Loading your affirmation...</p>
+        <p class="quote-author" id="quoteAuthor"></p>
+        <button class="btn-new-quote" id="newQuoteBtn" onclick="loadQuote()">New Quote</button>
+    </div>
+    <p class="day-label">Day 1 &mdash; 1000 Days Challenge</p>
+</div>
+
+@section Scripts {
+<script>
+    async function loadQuote() {
+        const btn = document.getElementById('newQuoteBtn');
+        const card = document.getElementById('quoteCard');
+        btn.disabled = true;
+        card.classList.add('loading');
+
+        try {
+            const res = await fetch('/api/quote');
+            const data = await res.json();
+            document.getElementById('quoteText').textContent = data.quote;
+            document.getElementById('quoteAuthor').textContent = '— ' + data.author;
+        } catch {
+            document.getElementById('quoteText').textContent = 'Could not load a quote. Try again.';
+            document.getElementById('quoteAuthor').textContent = '';
+        } finally {
+            btn.disabled = false;
+            card.classList.remove('loading');
+        }
+    }
+
+    loadQuote();
+</script>
+}
